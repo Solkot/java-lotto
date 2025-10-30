@@ -146,4 +146,17 @@ public class InputHandlerTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
     }
+
+    @DisplayName("로또 번호 입력의 숫자가 중복된 경우")
+    @Test
+    void validateNumberDuplicateTest(){
+        // given
+        String lottoNumber = "1, 2, 3, 4, 5, 1";
+        List<Integer> lottoNumberList = inputHandler.validateNumberCount(lottoNumber);
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateNumberDuplicate(lottoNumberList))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
+    }
 }
