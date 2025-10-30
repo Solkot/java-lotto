@@ -44,4 +44,12 @@ public class InputHandler {
         return numbers;
     }
 
+    public void validateNumberRange(List<Integer> numbers) {
+        for (int n : numbers) {
+            if (n < 1 || n > 45) {
+                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
+            }
+        }
+    }
+
 }

@@ -133,4 +133,17 @@ public class InputHandlerTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호 입력시 숫자는 6개로 구성되어야 합니다.");
     }
+
+    @DisplayName("로또 번호 입력의 숫자가 1~45 범위에 포함되지 않은 경우")
+    @Test
+    void validateNumberRangeTest(){
+        // given
+        String lottoNumber = "1, 2, 3, 46, 5, 6";
+        List<Integer> lottoNumberList = inputHandler.validateNumberCount(lottoNumber);
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateNumberRange(lottoNumberList))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
+    }
 }
