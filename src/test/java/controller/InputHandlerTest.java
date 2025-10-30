@@ -109,4 +109,16 @@ public class InputHandlerTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
     }
+
+    @DisplayName("로또 번호 입력에 번호와 쉼표로 구성되어 있지 않은 경우")
+    @Test
+    void validateLottoNumberFormatFailTest(){
+        // given
+        String lottoNumber = "1, 2, 3, 4, 5, a";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateLottoNumberFormat(lottoNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호 입력시 숫자와 쉼표로 구성되어야 합니다.");
+    }
 }

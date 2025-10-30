@@ -21,4 +21,10 @@ public class InputHandler {
         validateMoneyAmount(moneyInt);
         return moneyInt;
     }
+
+    public void validateLottoNumberFormat(String input) {
+        if (!input.matches("[0-9,\\s]+")) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호 입력시 숫자와 쉼표로 구성되어야 합니다.");
+        }
+    }
 }
