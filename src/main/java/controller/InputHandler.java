@@ -1,5 +1,9 @@
 package controller;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class InputHandler {
 
     public int validateMoneyOnlyNumber(String money) {
@@ -27,4 +31,17 @@ public class InputHandler {
             throw new IllegalArgumentException("[ERROR] 당첨 번호 입력시 숫자와 쉼표로 구성되어야 합니다.");
         }
     }
+
+    public List<Integer> validateNumberCount(String input) {
+        List<Integer> numbers = Arrays.stream(input.split(","))
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호 입력시 숫자는 6개로 구성되어야 합니다.");
+        }
+        return numbers;
+    }
+
 }
