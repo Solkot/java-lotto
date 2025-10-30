@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Method;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,18 +21,19 @@ public class InputHandlerTest {
 
     @DisplayName("입력된 로또 구입 금액에 문자가 섞여있을때")
     @Test
-    public void validateMoneyNotOnlyNumberTest() {
+    void validateMoneyNotOnlyNumberTest() {
         // given
         String money = "1000a";
 
         // then
         assertThatThrownBy(() -> inputHandler.validateMoneyOnlyNumber(money))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 숫자만 입력해 주세요.");
     }
 
     @DisplayName("입력된 로또 구입 금액이 숫자만으로 구성되어 있을때")
     @Test
-    public void validateMoneyOnlyNumberTest() {
+    void validateMoneyOnlyNumberTest() {
         // given
         String money = "1000";
 
@@ -39,4 +41,36 @@ public class InputHandlerTest {
         assertThat(inputHandler.validateMoneyOnlyNumber(money)).isEqualTo(1000);
     }
 
+    @DisplayName("입력된 로또 구입 금액이 1000 단위가 아닐 때")
+    @Test
+    void validateMoneyAmountUnitTest() throws Exception{ // 리플렉션 때문에 예외 NoSuchMethodException을 위한 예외 처리 필요
+        // given
+        int money = 10020;
+
+        // reflection
+        Method method = InputHandler.class.getDeclaredMethod("validateMoneyAmount", int.class);
+        method.setAccessible(true);
+
+        // then
+        assertThatThrownBy(() -> method.invoke(inputHandler, money))
+                .hasRootCauseInstanceOf(IllegalArgumentException.class)
+                .hasRootCauseMessage("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+        //리플렉션으로 인해 예외가 감싸지기 때문에 원인이 되는 root 예외를 검사
+    }
+
+    @DisplayName("입력된 로또 구입 금액이 양수가 아닐 때")
+    @Test
+    public void validateMoneyAmountNegativeTest() throws Exception{
+        // given
+        int money = -20;
+
+        //reflection
+        Method method = InputHandler.class.getDeclaredMethod("validateMoneyAmount", int.class);
+        method.setAccessible(true);
+
+        // then
+        assertThatThrownBy(() -> method.invoke(inputHandler, money))
+                .hasRootCauseInstanceOf(IllegalArgumentException.class)
+                .hasRootCauseMessage("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+    }
 }

@@ -9,4 +9,10 @@ public class InputHandler {
             throw new IllegalArgumentException("[ERROR] 숫자만 입력해 주세요.");
         }
     }
+
+    private void validateMoneyAmount(int amount) {
+        if (amount <= 0 || amount % 1000 != 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+        }
+    }
 }
