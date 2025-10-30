@@ -60,7 +60,7 @@ public class InputHandlerTest {
 
     @DisplayName("입력된 로또 구입 금액이 양수가 아닐 때")
     @Test
-    public void validateMoneyAmountNegativeTest() throws Exception{
+    void validateMoneyAmountNegativeTest() throws Exception{
         // given
         int money = -20;
 
@@ -72,5 +72,41 @@ public class InputHandlerTest {
         assertThatThrownBy(() -> method.invoke(inputHandler, money))
                 .hasRootCauseInstanceOf(IllegalArgumentException.class)
                 .hasRootCauseMessage("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+    }
+
+    @DisplayName("validateMoney : 입력된 로또 구입 금액에 문자열 포함")
+    @Test
+    void validateMoneyTest(){
+        // given
+        String money = "1000a";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateMoney(money))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 숫자만 입력해 주세요.");
+    }
+
+    @DisplayName("validateMoney : 입력된 로또 구입 금액 단위가 안 맞는 경우")
+    @Test
+    void validateMoneyUnitTest(){
+        // given
+        String money = "100";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateMoney(money))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+    }
+
+    @DisplayName("validateMoney : 입력된 로또 구입 금액이 음수인 경우")
+    @Test
+    void validateMoneyNegativeTest(){
+        // given
+        String money = "-1000";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateMoney(money))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
     }
 }
