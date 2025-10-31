@@ -1,0 +1,23 @@
+package service;
+
+import lotto.Lotto;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.junit.jupiter.api.Assertions.*;
+
+class LottoServiceTest {
+
+    @DisplayName("getLotto : 1-45 범위 내 올바르게 생성되는지 확인")
+    @Test
+    void getLotto() {
+        // when
+        List<Integer> lottoList = new LottoService().getLotto();
+        // then
+        assertThatCode(() -> new Lotto(lottoList))
+                .doesNotThrowAnyException();
+    }
+}

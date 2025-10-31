@@ -35,4 +35,5 @@ public class Lotto {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
         }
     }
+
 }
