@@ -30,4 +30,13 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
     }
+
+    @DisplayName("validateLottoDuplicate : 로또 번호의 숫자가 중복된 경우")
+    @Test
+    void validateLottoDuplicateTest(){
+        //then
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 3)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
+    }
 }
