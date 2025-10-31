@@ -122,7 +122,7 @@ public class InputHandlerTest {
                 .hasMessage("[ERROR] 당첨 번호 입력시 숫자와 쉼표로 구성되어야 합니다.");
     }
 
-    @DisplayName("로또 번호 입력의 숫자가 6개 초과인 경우")
+    @DisplayName("validateNumberCount : 로또 번호 입력의 숫자가 6개 초과인 경우")
     @Test
     void validateNumberCountOverTest(){
         // given
@@ -134,7 +134,7 @@ public class InputHandlerTest {
                 .hasMessage("[ERROR] 당첨 번호 입력시 숫자는 6개로 구성되어야 합니다.");
     }
 
-    @DisplayName("로또 번호 입력의 숫자가 1~45 범위에 포함되지 않은 경우")
+    @DisplayName("validateNumberRange : 로또 번호 입력의 숫자가 1~45 범위에 포함되지 않은 경우")
     @Test
     void validateNumberRangeTest(){
         // given
@@ -147,7 +147,7 @@ public class InputHandlerTest {
                 .hasMessage("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
     }
 
-    @DisplayName("로또 번호 입력의 숫자가 중복된 경우")
+    @DisplayName("validateNumberDuplicate : 로또 번호 입력의 숫자가 중복된 경우")
     @Test
     void validateNumberDuplicateTest(){
         // given
@@ -156,6 +156,53 @@ public class InputHandlerTest {
 
         //then
         assertThatThrownBy(() -> inputHandler.validateNumberDuplicate(lottoNumberList))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
+    }
+
+    @DisplayName("validateNumbers : 로또 번호 입력이 올바른 경우")
+    @Test
+    void validateNumbers(){
+        // given
+        String lottoNumber = "1, 2, 3, 4, 5, 6";
+
+        //then
+        assertThat(inputHandler.validateNumbers(lottoNumber))
+                .isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+    }
+
+    @DisplayName("validateNumbers : 로또 번호 입력 개수 초과")
+    @Test
+    void validateNumbersCountOver(){
+        // given
+        String lottoNumber = "1, 2, 3, 4, 5, 6, 11";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateNumbers(lottoNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호 입력시 숫자는 6개로 구성되어야 합니다.");
+    }
+
+    @DisplayName("validateNumbers : 로또 번호 입력이 범위에서 벗어남")
+    @Test
+    void validateNumbersRangeOut(){
+        // given
+        String lottoNumber = "1, 2, 3, 50, 5, 8";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateNumbers(lottoNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
+    }
+
+    @DisplayName("validateNumbers : 로또 번호 입력에 중복이 있는 경우")
+    @Test
+    void validateNumbersDuplicated(){
+        // given
+        String lottoNumber = "1, 2, 3, 4, 5, 1";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateNumbers(lottoNumber))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
     }

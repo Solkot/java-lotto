@@ -59,4 +59,12 @@ public class InputHandler {
         }
     }
 
+    public List<Integer> validateNumbers(String input) {
+        validateLottoNumberFormat(input);
+        List<Integer> numbers = validateNumberCount(input);
+        validateNumberRange(numbers);
+        validateNumberDuplicate(numbers);
+        return numbers;
+    }
+
 }
