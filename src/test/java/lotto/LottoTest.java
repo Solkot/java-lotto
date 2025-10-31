@@ -22,4 +22,12 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("validateNumberRange : 로또 번호의 숫자가 1~45 범위에 포함되지 않은 경우")
+    @Test
+    void validateLottoRangeTest(){
+        //then
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 46, 5, 6)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
+    }
 }

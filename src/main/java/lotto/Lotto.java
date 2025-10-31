@@ -1,5 +1,7 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 import java.util.List;
 
 public class Lotto {
@@ -7,6 +9,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
+        validateLottoRange(numbers);
         this.numbers = numbers;
     }
 
@@ -17,4 +20,11 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    private void validateLottoRange(List<Integer> numbers) {
+        for (int n : numbers) {
+            if (n < 1 || n > 45) {
+                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
+            }
+        }
+    }
 }
