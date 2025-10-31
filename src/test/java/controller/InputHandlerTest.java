@@ -206,4 +206,40 @@ public class InputHandlerTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
     }
+
+    // 보너스 번호 검증 메소드 테스트
+
+    @DisplayName("validateBonusOnlyOne : 보너스 번호 입력에 하나 이상의 숫자")
+    @Test
+    void validateBonusNotOnlyOneTest(){
+        // given
+        String BonusNumber = "1, 2";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonusOnlyOne(BonusNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 숫자 하나만 입력해 주세요.");
+    }
+
+    @DisplayName("validateBonusOnlyOne : 보너스 번호 입력에 하나 이상의 숫자")
+    @Test
+    void validateBonusNotNumberTest(){
+        // given
+        String BonusNumber = "a";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonusOnlyOne(BonusNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 숫자 하나만 입력해 주세요.");
+    }
+
+    @DisplayName("validateBonusOnlyOne : 보너스 번호 입력에 하나 이상의 숫자")
+    @Test
+    void validateBonusOnlyOneTest(){
+        // given
+        String BonusNumber = "41";
+
+        //then
+        assertThat(inputHandler.validateBonusOnlyOne(BonusNumber)).isEqualTo(41);
+    }
 }

@@ -6,6 +6,8 @@ import java.util.stream.Collectors;
 
 public class InputHandler {
 
+    // 입력 금액 검증 메소드
+
     public int validateMoneyOnlyNumber(String money) {
         try {
             return Integer.parseInt(money);
@@ -25,6 +27,8 @@ public class InputHandler {
         validateMoneyAmount(moneyInt);
         return moneyInt;
     }
+
+    // 당첨 번호 검증 메소드
 
     public void validateLottoNumberFormat(String input) {
         if (!input.matches("[0-9,\\s]+")) {
@@ -65,6 +69,17 @@ public class InputHandler {
         validateNumberRange(numbers);
         validateNumberDuplicate(numbers);
         return numbers;
+    }
+
+    // 보너스 번호 검증 메소드
+
+    public int validateBonusOnlyOne(String input) {
+        try {
+            String trimmed = input.trim();
+            return Integer.parseInt(trimmed);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자 하나만 입력해 주세요.");
+        }
     }
 
 }
