@@ -255,7 +255,7 @@ public class InputHandlerTest {
                 .hasMessage("[ERROR] 보너스 번호는 1~45 범위의 숫자여야 합니다.");
     }
 
-    @DisplayName("validateBonusRange : 보너스 번호 입력이 1~45 범위에서 벗어났을 경우")
+    @DisplayName("validateBonusNotDuplicateLottoNumbers : 보너스 번호 입력이 당첨 번호와 중복이 되었을때")
     @Test
     void validateBonusNotDuplicateLottoNumbersTest(){
         // given
@@ -266,5 +266,55 @@ public class InputHandlerTest {
         assertThatThrownBy(() -> inputHandler.validateBonusNotDuplicateLottoNumbers(BonusNumber, LottoNumbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호와 보너스 번호는 달라야 합니다.");
+    }
+
+    @DisplayName("validateBonus : 보너스 번호 입력에 하나 이상의 숫자")
+    @Test
+    void validateBonusWithNotNumberTest(){
+        // given
+        List<Integer> LottoNumbers = List.of(1, 2, 3, 4, 5, 6);
+        String BonusNumber = "a";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonus(BonusNumber, LottoNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 숫자 하나만 입력해 주세요.");
+    }
+
+    @DisplayName("validateBonus : 보너스 번호 입력이 1~45 범위에서 벗어났을 경우")
+    @Test
+    void validateBonusWithOutOfRangeTest(){
+        // given
+        List<Integer> LottoNumbers = List.of(1, 2, 3, 4, 5, 6);
+        String BonusNumber = "47";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonus(BonusNumber, LottoNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 보너스 번호는 1~45 범위의 숫자여야 합니다.");
+    }
+
+    @DisplayName("validateBonus : 보너스 번호 입력이 당첨 번호와 중복이 되었을때")
+    @Test
+    void validateBonusNotDuplicateTest(){
+        // given
+        List<Integer> LottoNumbers = List.of(1, 2, 3, 4, 5, 6);
+        String BonusNumber = "3";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonus(BonusNumber, LottoNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호와 보너스 번호는 달라야 합니다.");
+    }
+
+    @DisplayName("validateBonus : 보너스 번호 입력이 올바를 때")
+    @Test
+    void validateBonusTest(){
+        // given
+        List<Integer> LottoNumbers = List.of(1, 2, 3, 4, 5, 6);
+        String BonusNumber = "40";
+
+        //then
+        assertThat(inputHandler.validateBonus(BonusNumber, LottoNumbers)).isEqualTo(40);
     }
 }

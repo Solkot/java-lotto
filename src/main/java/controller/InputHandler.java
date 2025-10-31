@@ -94,4 +94,11 @@ public class InputHandler {
         }
     }
 
+    public int validateBonus(String input, List<Integer> LottoNumbers) {
+        int bonus = validateBonusOnlyOne(input);
+        validateBonusRange(bonus);
+        validateBonusNotDuplicateLottoNumbers(bonus, LottoNumbers);
+        return bonus;
+    }
+
 }
