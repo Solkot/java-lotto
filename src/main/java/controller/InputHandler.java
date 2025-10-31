@@ -82,4 +82,16 @@ public class InputHandler {
         }
     }
 
+    public void validateBonusRange(int bonus) {
+        if (bonus < 1 || bonus > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 범위의 숫자여야 합니다.");
+        }
+    }
+
+    public void validateBonusNotDuplicateLottoNumbers(int bonus, List<Integer> LottoNumbers) {
+        if (LottoNumbers.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 달라야 합니다.");
+        }
+    }
+
 }

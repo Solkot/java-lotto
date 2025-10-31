@@ -242,4 +242,29 @@ public class InputHandlerTest {
         //then
         assertThat(inputHandler.validateBonusOnlyOne(BonusNumber)).isEqualTo(41);
     }
+
+    @DisplayName("validateBonusRange : 보너스 번호 입력이 1~45 범위에서 벗어났을 경우")
+    @Test
+    void validateBonusOutOfRangeTest(){
+        // given
+        int BonusNumber = 47;
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonusRange(BonusNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 보너스 번호는 1~45 범위의 숫자여야 합니다.");
+    }
+
+    @DisplayName("validateBonusRange : 보너스 번호 입력이 1~45 범위에서 벗어났을 경우")
+    @Test
+    void validateBonusNotDuplicateLottoNumbersTest(){
+        // given
+        List<Integer> LottoNumbers = List.of(1, 2, 3, 4, 5, 6);
+        int BonusNumber = 6;
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateBonusNotDuplicateLottoNumbers(BonusNumber, LottoNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 당첨 번호와 보너스 번호는 달라야 합니다.");
+    }
 }
