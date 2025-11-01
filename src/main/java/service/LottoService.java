@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import lotto.Lotto;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class LottoService {
@@ -24,5 +25,11 @@ public class LottoService {
         int matchRank = lotto.countMatch(winningNumbers);
         boolean verifyBonus = lotto.bonusContains(bonus);
         return Rank.of(matchRank, verifyBonus);
+    }
+
+    public Map<Rank, Long> checkResults(List<Lotto> lottos, List<Integer> winningNumbers, int bonus) {
+        return lottos.stream()
+                .map(lotto -> verifyRank(lotto, winningNumbers, bonus))
+                .collect(Collectors.groupingBy(rank -> rank, Collectors.counting()));
     }
 }

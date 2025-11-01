@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -51,5 +52,29 @@ class LottoServiceTest {
         Rank rank = (Rank) method.invoke(new LottoService(), lotto, winningNumbers, bonus);
         // then
         assertThat(rank).isEqualTo(Rank.SECOND);
+    }
+
+    @DisplayName("checkResults : 발행된 로또의 등수를 집계한다")
+    @Test
+    void checkResultsTest() {
+        // given
+        LottoService lottoService = new LottoService();
+        Lotto lotto1 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto2 = new Lotto(List.of(1, 2, 3, 4, 5, 7));
+        Lotto lotto3 = new Lotto(List.of(10, 11, 12, 13, 14, 15));
+
+        List<Lotto> lottos = List.of(lotto1, lotto2, lotto3);
+
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        int bonus = 7;
+
+        // when
+        Map<Rank, Long> result = lottoService.checkResults(lottos, winningNumbers, bonus);
+
+        // then
+        assertThat(result.get(Rank.FIRST)).isEqualTo(1);
+        assertThat(result.get(Rank.SECOND)).isEqualTo(1);
+        assertThat(result.get(Rank.FAIL)).isEqualTo(1);
+        assertThat(result.size()).isEqualTo(3);
     }
 }
