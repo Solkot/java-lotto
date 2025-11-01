@@ -28,4 +28,7 @@ public enum Rank {
                 .orElse(FAIL);
     }
 
+    public int getMoney() {
+        return money;
+    }
 }

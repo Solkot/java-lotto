@@ -32,4 +32,11 @@ public class LottoService {
                 .map(lotto -> verifyRank(lotto, winningNumbers, bonus))
                 .collect(Collectors.groupingBy(rank -> rank, Collectors.counting()));
     }
+
+    public double getProfitRate(Map<Rank, Long> results, int totalPurchase) {
+        long totalPrize = results.entrySet().stream()
+                .mapToLong(e -> e.getKey().getMoney() * e.getValue())
+                .sum();
+        return Math.round(((double) totalPrize / totalPurchase) * 10000) / 100.0;
+    }
 }

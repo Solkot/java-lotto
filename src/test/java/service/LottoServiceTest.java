@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -77,4 +78,28 @@ class LottoServiceTest {
         assertThat(result.get(Rank.FAIL)).isEqualTo(1);
         assertThat(result.size()).isEqualTo(3);
     }
+
+    @DisplayName("getProfitRate : 수익률 계산 테스트")
+    @Test
+    void getProfitRateTest() {
+        // given
+        LottoService lottoService = new LottoService();
+
+        Map<Rank, Long> results = new HashMap<>();
+        results.put(Rank.FIRST, 1L);
+        results.put(Rank.SECOND, 0L);
+        results.put(Rank.THIRD, 0L);
+        results.put(Rank.FOURTH, 0L);
+        results.put(Rank.FIFTH, 0L);
+
+        int totalPurchase = 14_000;
+
+        // when
+        double profitRate = lottoService.getProfitRate(results, totalPurchase);
+
+        // then
+        double expected = ((double) Rank.FIRST.getMoney() / totalPurchase) * 100;
+        assertThat(profitRate).isEqualTo(expected);
+    }
+
 }
