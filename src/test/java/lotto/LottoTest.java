@@ -51,4 +51,15 @@ class LottoTest {
         //then
         assertThat(count).isEqualTo(4);
     }
+
+    @DisplayName("countMatchTest : 당첨 번호와 발행된 로또의 당첨 번호 일치 숫자 조회")
+    @Test
+    void bonusContains(){
+        //given
+        Lotto lotto = new Lotto(List.of(1, 2, 28, 4, 5, 41));
+        //when
+        int bonus = 28;
+        //then
+        assertThat(lotto.bonusContains(bonus)).isEqualTo(true);
+    }
 }

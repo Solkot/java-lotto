@@ -42,4 +42,7 @@ public class Lotto {
                 .count();
     }
 
+    public boolean bonusContains(int bonus) {
+        return numbers.contains(bonus);
+    }
 }
