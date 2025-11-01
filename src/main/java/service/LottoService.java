@@ -8,7 +8,10 @@ import java.util.stream.Collectors;
 
 public class LottoService {
     public List<Integer> getLotto(){
-        return Randoms.pickUniqueNumbersInRange(1, 45, 6);
+        return Randoms.pickUniqueNumbersInRange(1, 45, 6)
+                .stream()
+                .sorted()
+                .collect(Collectors.toList());
     }
 
     public List<Lotto> publishLottos(int count) {
