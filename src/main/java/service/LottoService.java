@@ -20,4 +20,9 @@ public class LottoService {
                 .collect(Collectors.toList());
     }
 
+    private Rank verifyRank(Lotto lotto, List<Integer> winningNumbers, int bonus) {
+        int matchRank = lotto.countMatch(winningNumbers);
+        boolean verifyBonus = lotto.bonusContains(bonus);
+        return Rank.of(matchRank, verifyBonus);
+    }
 }
