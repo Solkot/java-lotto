@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -38,5 +39,16 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 3)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 당첨 번호는 서로 다른 6개 숫자여야 합니다.");
+    }
+
+    @DisplayName("countMatchTest : 당첨 번호와 발행된 로또의 당첨 번호 일치 숫자 조회")
+    @Test
+    void countMatchTest(){
+        //given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        //when
+        int count = lotto.countMatch(List.of(1, 2, 7, 4, 5, 45));
+        //then
+        assertThat(count).isEqualTo(4);
     }
 }

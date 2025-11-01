@@ -14,7 +14,7 @@ class LottoServiceTest {
 
     @DisplayName("getLotto : 1-45 범위 내 올바르게 생성되는지 확인")
     @Test
-    void getLotto() {
+    void getLottoTest() {
         // when
         List<Integer> lottoList = new LottoService().getLotto();
         // then

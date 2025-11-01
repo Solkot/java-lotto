@@ -19,4 +19,5 @@ public class LottoService {
                 .mapToObj(i -> new Lotto(getLotto()))
                 .collect(Collectors.toList());
     }
+
 }

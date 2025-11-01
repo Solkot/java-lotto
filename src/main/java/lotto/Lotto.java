@@ -36,4 +36,10 @@ public class Lotto {
         }
     }
 
+    public int countMatch(List<Integer> winningNumbers) {
+        return (int) numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
+
 }
