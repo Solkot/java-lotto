@@ -70,6 +70,7 @@ public class InputHandler {
     }
 
     public List<Integer> validateNumbers(String input) {
+        validateLottoNumberBlank(input);
         validateLottoNumberFormat(input);
         List<Integer> numbers = validateNumberCount(input);
         validateNumberRange(numbers);
