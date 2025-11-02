@@ -43,10 +43,7 @@ public class InputHandler {
     }
 
     public List<Integer> validateNumberCount(String input) {
-        List<Integer> numbers = Arrays.stream(input.split(","))
-                .map(String::trim)
-                .map(Integer::parseInt)
-                .collect(Collectors.toList());
+        List<Integer> numbers = Arrays.stream(input.split(",")).map(String::trim).map(Integer::parseInt).collect(Collectors.toList());
 
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호 입력시 숫자는 6개로 구성되어야 합니다.");
