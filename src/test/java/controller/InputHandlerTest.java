@@ -122,6 +122,18 @@ public class InputHandlerTest {
                 .hasMessage("[ERROR] 당첨 번호 입력시 숫자와 쉼표로 구성되어야 합니다.");
     }
 
+    @DisplayName("로또 번호 입력에 아무것도 입력 안 하거나 공백일시")
+    @Test
+    void validateLottoNumberBlankTest(){
+        // given
+        String lottoNumber = " ";
+
+        //then
+        assertThatThrownBy(() -> inputHandler.validateLottoNumberBlank(lottoNumber))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 입력값을 입력하셔야 합니다.");
+    }
+
     @DisplayName("validateNumberCount : 로또 번호 입력의 숫자가 6개 초과인 경우")
     @Test
     void validateNumberCountOverTest(){

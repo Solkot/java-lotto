@@ -36,6 +36,12 @@ public class InputHandler {
         }
     }
 
+    public void validateLottoNumberBlank(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 입력값을 입력하셔야 합니다.");
+        }
+    }
+
     public List<Integer> validateNumberCount(String input) {
         List<Integer> numbers = Arrays.stream(input.split(","))
                 .map(String::trim)
