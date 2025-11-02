@@ -18,7 +18,7 @@ public class OutputHandler {
         System.out.println("---");
         for (Rank rank : Rank.values()) {
             if (rank == Rank.FAIL) continue;
-            System.out.printf("%d개 일치%s (%d원) - %d개%n",
+            System.out.printf("%d개 일치%s (%,d원) - %d개%n",
                     rank.getMatch(),
                     rank == Rank.SECOND ? ", 보너스 볼 일치" : "",
                     rank.getMoney(),

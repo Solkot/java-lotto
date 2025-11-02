@@ -100,5 +100,4 @@ public class InputHandler {
         validateBonusNotDuplicateLottoNumbers(bonus, LottoNumbers);
         return bonus;
     }
-
 }
