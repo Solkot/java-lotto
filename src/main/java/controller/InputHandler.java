@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static LottoConstant.LottoConstantNumber.*;
+
 public class InputHandler {
 
     // 입력 금액 검증 메소드
@@ -17,7 +19,7 @@ public class InputHandler {
     }
 
     private void validateMoneyAmount(int amount) {
-        if (amount <= 0 || amount % 1000 != 0) {
+        if (amount <= MIN_AMOUNT || amount % MAX_AMOUNT != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
         }
     }
@@ -45,7 +47,7 @@ public class InputHandler {
     public List<Integer> validateNumberCount(String input) {
         List<Integer> numbers = Arrays.stream(input.split(",")).map(String::trim).map(Integer::parseInt).collect(Collectors.toList());
 
-        if (numbers.size() != 6) {
+        if (numbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호 입력시 숫자는 6개로 구성되어야 합니다.");
         }
         return numbers;
@@ -53,7 +55,7 @@ public class InputHandler {
 
     public void validateNumberRange(List<Integer> numbers) {
         for (int n : numbers) {
-            if (n < 1 || n > 45) {
+            if (n < MIN_NUMBER || n > MAX_NUMBER) {
                 throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
             }
         }
@@ -87,7 +89,7 @@ public class InputHandler {
     }
 
     public void validateBonusRange(int bonus) {
-        if (bonus < 1 || bonus > 45) {
+        if (bonus < MIN_NUMBER || bonus > MAX_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 범위의 숫자여야 합니다.");
         }
     }

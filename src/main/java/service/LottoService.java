@@ -6,14 +6,17 @@ import lotto.Lotto;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+import static LottoConstant.LottoConstantNumber.*;
 
 public class LottoService {
     public List<Integer> getLotto() {
-        return Randoms.pickUniqueNumbersInRange(1, 45, 6).stream().sorted().collect(Collectors.toList());
+        return Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE).stream().sorted().collect(Collectors.toList());
     }
 
     public List<Lotto> publishLottos(int count) {
-        return java.util.stream.IntStream.range(0, count).mapToObj(i -> new Lotto(getLotto())).collect(Collectors.toList());
+        return IntStream.range(0, count).mapToObj(i -> new Lotto(getLotto())).collect(Collectors.toList());
     }
 
     private Rank verifyRank(Lotto lotto, List<Integer> winningNumbers, int bonus) {
@@ -28,6 +31,6 @@ public class LottoService {
 
     public double getProfitRate(Map<Rank, Long> results, int totalPurchase) {
         long totalPrize = results.entrySet().stream().mapToLong(e -> e.getKey().getMoney() * e.getValue()).sum();
-        return Math.round(((double) totalPrize / totalPurchase) * 10000) / 100.0;
+        return Math.round(((double) totalPrize / totalPurchase) * PERCENT_SCALING) / DOUBLE_PERCENT;
     }
 }

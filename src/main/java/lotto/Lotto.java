@@ -4,6 +4,8 @@ import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.List;
 
+import static LottoConstant.LottoConstantNumber.*;
+
 public class Lotto {
     private final List<Integer> numbers;
 
@@ -15,7 +17,7 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
+        if (numbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
@@ -23,7 +25,7 @@ public class Lotto {
     // TODO: 추가 기능 구현
     private void validateLottoRange(List<Integer> numbers) {
         for (int n : numbers) {
-            if (n < 1 || n > 45) {
+            if (n < MIN_NUMBER || n > MAX_NUMBER) {
                 throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
             }
         }
