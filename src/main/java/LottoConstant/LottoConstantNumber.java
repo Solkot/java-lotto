@@ -9,5 +9,5 @@ public class LottoConstantNumber {
     public static final int MIN_AMOUNT = 0;
     public static final int MAX_AMOUNT = 1000;
     public static final double DOUBLE_PERCENT = 100.0;
-    public static final int PERCENT_SCALING = 1000;
+    public static final int PERCENT_SCALING = 10000;
 }
